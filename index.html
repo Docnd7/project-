@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <title>運動傷害防治教材</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta charset="UTF-8">
+  <title>運動傷害防護專題</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <header class="site-header">
+    <div class="bOrand">
+      <img src="images/1.png" alt="教材網站LOG" class="logo" />
+      <h1>運動傷害防治教材</h1>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn" onclick="goToStage('home')">首頁</button>
+      <button class="nav-btn" onclick="goToStage('stage1')">階段 1：概論</button>
+      <button class="nav-btn" onclick="goToStage('stage2')">階段 2：RICE 原則</button>
+      <button class="nav-btn" onclick="goToStage('stage3')">階段 3：情境模擬</button>
+      <button class="nav-btn" onclick="goToStage('stage4')">階段 4：測驗</button>
+      <button class="nav-btn" onclick="goToStage('info')">Info</button>
+    </nav>
+    <div id="progressBarWrapper">
+      <div id="progressBar"></div>
+      <span id="progressText">目前進度：0%</span>
+    </div>
+  </header>
+
+  <!-- 首頁 -->
+  <section id="home" class="stage">
+    <div class="hero">
+      <img src="images/hero.png" alt="運動傷害防治封面圖" />
+      <div class="hero-text">
+        <h2>循序漸進學習運動傷害防治</h2>
+        <p>從數據理解、正確急救，到情境操作與測驗驗收，打造真正能用的教材網站。</p>
+        <button class="primary" onclick="goToStage('stage1')">開始學習</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 階段 1：概論 -->
+  <section id="stage1" class="stage" style="display:none;">
+    <h2>階段 1：運動傷害概論</h2>
+    <p class="lead">先用圖表認識常見運動傷害分布與可能原因，點擊柱狀圖項目可查看預防重點。</p>
+    <div class="grid-2">
+      <div>
+        <canvas id="sportInjuryChart"></canvas>
+        <div id="chartInsight" class="insight"></div>
+      </div>
+      <div>
+        <canvas id="injuryTypePie"></canvas>
+        <div class="note">
+          <p>一般運動傷害常見類型包含扭傷、拉傷、骨折、肌腱炎等，正確熱身與強化肌力可降低風險。</p>
+        </div>
+      </div>
+    </div>
+    <div class="source-note">
+      <p>台灣運動安全宣導與官方資源可參考國健署與教育部體育署的平台與資料庫。</p>
+    </div>
+    <div class="actions">
+      <button class="secondary" onclick="goToStage('home')">回首頁</button>
+      <button class="primary" onclick="goToStage('stage2')">下一步</button>
+    </div>
+  </section>
+
+  <!-- 階段 2：RICE 原則 -->
+  <section id="stage2" class="stage" style="display:none;">
+    <h2>階段 2：RICE 原則</h2>
+    <p class="lead">遇到急性運動傷害時，RICE（休息、冰敷、加壓、抬高）是國內外一致推薦的初步處理原則。</p>
+
+    <div class="cards">
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-front">
+          <img src="images/rest.jpg" alt="休息圖示" />
+          <h3>R - Rest（休息）</h3>
+        </div>
+        <div class="card-back">
+          <p>立即停止運動，避免傷勢惡化。若疼痛或腫脹明顯，盡快就醫評估。</p>
+          <p class="mini">台灣案例：校園籃球扭傷後即刻停止，避免二次傷害。</p>
+          <div class="micro-quiz">
+            <p>休息的主要目的是什麼？</p>
+            <div class="micro-options">
+              <button onclick="microAnswer(this, false)">增加血流</button>
+              <button onclick="microAnswer(this, true)">減少疼痛與腫脹</button>
+            </div>
+            <div class="micro-feedback"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-front">
+          <img src="images/ice.png" alt="冰敷圖示" />
+          <h3>I - Ice（冰敷）</h3>
+        </div>
+        <div class="card-back">
+          <p>每次冰敷約 15–20 分鐘，間隔休息；避免直接接觸皮膚以防凍傷。</p>
+          <div class="micro-quiz">
+            <p>冰敷單次建議時間是？</p>
+            <div class="micro-options">
+              <button onclick="microAnswer(this, false)">60 分鐘</button>
+              <button onclick="microAnswer(this, true)">15–20 分鐘</button>
+            </div>
+            <div class="micro-feedback"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-front">
+          <img src="images/"C:\Users\Asus\OneDrive\Desktop\project image\7.jpg alt="加壓圖示" />
+          <h3>C - Compression（加壓）</h3>
+        </div>
+        <div class="card-back">
+          <p>彈性繃帶略緊包紮但勿過度，以免影響血液循環與造成皮膚變色。</p>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-front">
+          <img src="images/elevation.png" alt="抬高圖示" />
+          <h3>E - Elevation（抬高）</h3>
+        </div>
+        <div class="card-back">
+          <p>患部高於心臟，減少血流與腫脹程度，急性期尤為重要。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" onclick="goToStage('stage1')">上一步</button>
+      <button class="primary" onclick="goToStage('stage3')">下一步</button>
+    </div>
+  </section>
+
+  <!-- 階段 3：情境模擬 -->
+  <section id="stage3" class="stage" style="display:none;">
+    <h2>階段 3：情境模擬</h2>
+    <p class="lead">選擇情境，拖曳正確處理步驟到指定區域，完成後給你即時回饋。</p>
+
+    <div class="scenario">
+      <label for="scenarioSelect">選擇情境：</label>
+      <select id="scenarioSelect" onchange="loadScenario()">
+        <option value="ankle">腳踝扭傷（籃球落地踩空）</option>
+        <option value="knee">膝蓋拉傷（跑步過度使用）</option>
+        <option value="shoulder">肩膀受傷（投擲過度）</option>
+      </select>
+    </div>
+
+    <div class="grid-2">
+      <div class="image-area">
+        <img id="scenarioImage" src="images/ankle_injury.png" alt="情境示意圖" />
+        <div id="dropzone" class="dropzone" ondrop="dropStep(event)" ondragover="allowDrop(event)">
+          把正確步驟拖到這裡（依序）
+        </div>
+      </div>
+      <div class="steps">
+        <p class="mini">請依序拖曳：休息 → 冰敷 → 加壓 → 抬高</p>
+        <div class="draggables" id="draggables">
+          <div class="drag-item" draggable="true" ondragstart="dragStep(event)" data-step="Rest">
+            <img src="images/rest.png" alt="休息" /> 休息
+          </div>
+          <div class="drag-item" draggable="true" ondragstart="dragStep(event)" data-step="Ice">
+            <img src="images/ice.png" alt="冰敷" /> 冰敷
+          </div>
+          <div class="drag-item" draggable="true" ondragstart="dragStep(event)" data-step="Compression">
+            <img src="images/bandage.png" alt="加壓" /> 加壓
+          </div>
+          <div class="drag-item" draggable="true" ondragstart="dragStep(event)" data-step="Elevation">
+            <img src="images/elevation.png" alt="抬高" /> 抬高
+          </div>
+        </div>
+        <div id="sequenceFeedback" class="insight"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" onclick="goToStage('stage2')">上一步</button>
+      <button class="primary" onclick="goToStage('stage4')">下一步</button>
+    </div>
+  </section>
+
+  <!-- 階段 4：測驗 -->
+  <section id="stage4" class="stage" style="display:none;">
+    <h2>階段 4：知識測驗</h2>
+    <p class="lead">共 10 題，涵蓋概論、RICE、情境操作與常見錯誤。</p>
+
+    <div id="quiz">
+      <div id="question"></div>
+      <div id="options" class="options"></div>
+      <div id="feedbackQuiz" class="insight"></div>
+      <div id="score" class="score"></div>
+      <div class="actions">
+        <button class="secondary" onclick="restartQuiz()">重新測驗</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" onclick="goToStage('stage3')">上一步</button>
+      <button class="primary" onclick="goToStage('home')">回首頁</button>
+    </div>
+  </section>
+
+  <!-- Info 頁面 -->
+  <section id="info" class="stage" style="display:none;">
+    <h2>Info：關於本教材與資料來源</h2>
+
+    <h3>本教材的目的與受眾</h3>
+    <p>本網站旨在以互動方式推廣運動傷害防治知識，結合圖表、實作與測驗，協助學生與一般運動者建立正確的安全觀念。</p>
+
+    <h3>台灣與國際的資料來源</h3>
+    <ul class="sources">
+      <li><a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=571&pid=9777" target="_blank">衛福部國健署：運動注意事項</a>（宣導正確運動安全與自我評估）</li>
+      <li><a href="https://www.sportinjury-edu.org.tw/new_about/" target="_blank">運動防護教育資訊平台：關於平台</a>（校園運動防護計畫）</li>
+      <li><a href="https://www.tats.org.tw/" target="_blank">台灣運動傷害防護學會</a>（專業運動防護推廣）</li>
+      <li><a href="https://isports.sa.gov.tw/apps/Download.aspx?SYS=TIS&MENU_CD=M07&ITEM_CD=T01&MENU_PRG_CD=4&ITEM_PRG_CD=2" target="_blank">i運動資訊平台：運動現況統計</a>（教育部體育署統計資料）</li>
+      <li><a href="https://dep.mohw.gov.tw/dos/mp-113.html" target="_blank">衛福部統計處</a>（醫療與健康統計查詢入口）</li>
+      <li><a href="https://www.chhw.mohw.gov.tw/?aid=337&pid=0&page_name=detail&iid=140" target="_blank">彰化醫院：RICE 原則</a>（國內教學材料）</li>
+      <li><a href="https://www.ksvs.khc.edu.tw/var/file/4/1004/img/40/388575672.pdf" target="_blank">PRICE 原則說明</a>（校園教材 PDF）</li>
+      <li><a href="https://tep.ntus.edu.tw/Htmlsrc.ashx?doc=2022-2%E5%BD%B0%E5%8C%96%E5%B8%AB%E5%A4%A7%E9%AB%94%E8%82%B2%E5%AD%B8%E5%A0%B1_01-17-%E5%8E%9F%E6%96%87.pdf&tn=1" target="_blank">運動員運動傷害之探討（學術）</a>（青少年常見部位與因素）</li>
+      <li><a href="https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no91/%e9%9d%92%e5%b0%91%e5%b9%b4%e9%81%8b%e5%8b%95%e5%82%b7%e5%ae%b3%e6%b7%ba%e8%ab%87.pdf" target="_blank">青少年運動傷害淺談（北醫）</a>（常見類型、成因與預防）</li>
+    </ul>
+
+    <h3>版權與素材使用</h3>
+    <p>本站圖表由自製數據表與前端套件繪製；圖片為示意圖，建議使用自行拍攝或可授權素材並標示出處，避免版權問題。</p>
+
+    <h3>聯絡方式</h3>
+    <p>如需建議與合作，請來信：example@email.com</p>
+
+    <div class="actions">
+      <button class="secondary" onclick="goToStage('home')">回首頁</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>© 2025 運動傷害防治教材網站</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
